@@ -1,10 +1,13 @@
 import os
+import sys
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from backend.api import server
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
+from api import server
 
 
 class ApiContractTests(unittest.TestCase):
