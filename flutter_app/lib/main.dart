@@ -531,10 +531,10 @@ class ResultPanel extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Expanded(
+                Expanded(
                   child: Text(
                     _t('Assessment'),
-                    style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+                    style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
                   ),
                 ),
                 Container(
