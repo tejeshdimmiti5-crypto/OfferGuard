@@ -17,7 +17,6 @@ String _t(String value) {
     "Check. Understand. Compare.": {'te': "పరిశీలించండి. అర్థం చేసుకోండి. పోల్చండి.", 'hi': "जाँचें। समझें। तुलना करें।"},
     "Get evidence for this offer, then explore comparable employers through their official career sites.": {'te': "ఈ ఆఫర్‌కు సంబంధించిన ఆధారాలను చూడండి. తర్వాత అధికారిక కెరీర్ సైట్లలో ఇలాంటి సంస్థలను పరిశీలించండి.", 'hi': "इस ऑफ़र के प्रमाण देखें और फिर आधिकारिक करियर साइटों पर समान नियोक्ताओं को देखें।"},
     "Evidence first. Uncertainty is visible. AI never decides the outcome.": {'te': "ముందుగా ఆధారాలు. అనిశ్చితి స్పష్టంగా చూపబడుతుంది. AI తుది నిర్ణయం తీసుకోదు.", 'hi': "पहले प्रमाण। अनिश्चितता स्पष्ट दिखाई जाती है। AI अंतिम निर्णय नहीं लेता।"},
-    "Assess a recruitment message": {'te': "రిక్రూట్‌మెంట్ సందేశాన్ని పరిశీలించండి", 'hi': "भर्ती संदेश का मूल्यांकन करें"},
     "Paste text or attach a PDF, PNG, or JPEG offer.": {'te': "టెక్స్ట్‌ను పేస్ట్ చేయండి లేదా PDF, PNG, JPEG ఆఫర్‌ను జతచేయండి.", 'hi': "टेक्स्ट पेस्ट करें या PDF, PNG, JPEG ऑफ़र जोड़ें।"},
     "Paste the recruiter message, email, or offer text...": {'te': "రిక్రూటర్ సందేశం, ఇమెయిల్ లేదా ఆఫర్ టెక్స్ట్‌ను ఇక్కడ పేస్ట్ చేయండి...", 'hi': "भर्ती संदेश, ईमेल या ऑफ़र टेक्स्ट यहाँ पेस्ट करें..."},
     "Choose file": {'te': "ఫైల్ ఎంచుకోండి", 'hi': "फ़ाइल चुनें"},
@@ -56,10 +55,6 @@ String _t(String value) {
     "HIGH": {'te': "ఎక్కువ", 'hi': "अधिक"},
     "UNCONFIRMED": {'te': "ధృవీకరించబడలేదు", 'hi': "पुष्टि नहीं हुई"},
     "VERIFIED": {'te': "ధృవీకరించబడింది", 'hi': "सत्यापित"},
-    "I independently verified the exact role on the official careers site": {'te': "అధికారిక కెరీర్ సైట్‌లో ఈ ఉద్యోగాన్ని నేను స్వయంగా ధృవీకరించాను", 'hi': "मैंने आधिकारिक करियर साइट पर इस पद की स्वयं पुष्टि की है"},
-    "This is a user-supplied check; OfferGuard does not perform the lookup.": {'te': "ఇది వినియోగదారు అందించిన ధృవీకరణ మాత్రమే; OfferGuard స్వయంగా వెతకదు.", 'hi': "यह उपयोगकर्ता द्वारा दी गई पुष्टि है; OfferGuard स्वयं खोज नहीं करता।"},
-    "Explain evidence with Azure OpenAI": {'te': "Azure OpenAIతో ఆధారాలను వివరించండి", 'hi': "Azure OpenAI से प्रमाण समझाएँ"},
-    "Link domains": {'te': "లింక్ డొమైన్లు", 'hi': "लिंक डोमेन"},
     "RISK DETECTED": {'te': "ప్రమాదం గుర్తించబడింది", 'hi': "जोखिम मिला"},
   };
   return translations[value]?[_currentLanguage] ?? value;
