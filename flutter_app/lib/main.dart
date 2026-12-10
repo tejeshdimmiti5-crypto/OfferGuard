@@ -12,6 +12,7 @@ String _currentLanguage = 'en';
 
 String _t(String value) {
   const translations = <String, Map<String, String>>{
+    "Assess a recruitment message": {'te': "రిక్రూట్‌మెంట్ సందేశాన్ని పరిశీలించండి", 'hi': "भर्ती संदेश का मूल्यांकन करें"},
     "Evidence-first job-offer risk assessment": {'te': "ఉద్యోగ ఆఫర్ ప్రమాద అంచనా", 'hi': " नौकरी ऑफ़र जोखिम मूल्यांकन"},
     "Check. Understand. Compare.": {'te': "పరిశీలించండి. అర్థం చేసుకోండి. పోల్చండి.", 'hi': "जाँचें। समझें। तुलना करें।"},
     "Get evidence for this offer, then explore comparable employers through their official career sites.": {'te': "ఈ ఆఫర్‌కు సంబంధించిన ఆధారాలను చూడండి. తర్వాత అధికారిక కెరీర్ సైట్లలో ఇలాంటి సంస్థలను పరిశీలించండి.", 'hi': "इस ऑफ़र के प्रमाण देखें और फिर आधिकारिक करियर साइटों पर समान नियोक्ताओं को देखें।"},
@@ -55,6 +56,10 @@ String _t(String value) {
     "HIGH": {'te': "ఎక్కువ", 'hi': "अधिक"},
     "UNCONFIRMED": {'te': "ధృవీకరించబడలేదు", 'hi': "पुष्टि नहीं हुई"},
     "VERIFIED": {'te': "ధృవీకరించబడింది", 'hi': "सत्यापित"},
+    "I independently verified the exact role on the official careers site": {'te': "అధికారిక కెరీర్ సైట్‌లో ఈ ఉద్యోగాన్ని నేను స్వయంగా ధృవీకరించాను", 'hi': "मैंने आधिकारिक करियर साइट पर इस पद की स्वयं पुष्टि की है"},
+    "This is a user-supplied check; OfferGuard does not perform the lookup.": {'te': "ఇది వినియోగదారు అందించిన ధృవీకరణ మాత్రమే; OfferGuard స్వయంగా వెతకదు.", 'hi': "यह उपयोगकर्ता द्वारा दी गई पुष्टि है; OfferGuard स्वयं खोज नहीं करता।"},
+    "Explain evidence with Azure OpenAI": {'te': "Azure OpenAIతో ఆధారాలను వివరించండి", 'hi': "Azure OpenAI से प्रमाण समझाएँ"},
+    "Link domains": {'te': "లింక్ డొమైన్లు", 'hi': "लिंक डोमेन"},
     "RISK DETECTED": {'te': "ప్రమాదం గుర్తించబడింది", 'hi': "जोखिम मिला"},
   };
   return translations[value]?[_currentLanguage] ?? value;
@@ -256,7 +261,7 @@ class _AssessmentPageState extends State<AssessmentPage> {
                             ),
                           ),
                           Text(
-                            'Evidence-first job-offer risk assessment',
+                            _t('Evidence-first job-offer risk assessment'),
                             style: TextStyle(color: Color(0xFFAFC2D8)),
                           ),
                         ],
@@ -307,17 +312,17 @@ class _AssessmentPageState extends State<AssessmentPage> {
                     children: [
                       const Icon(Icons.auto_awesome, color: Color(0xFF67E8F9), size: 28),
                       const SizedBox(width: 14),
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Check. Understand. Compare.',
+                              _t('Check. Understand. Compare.'),
                               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                             ),
                             SizedBox(height: 5),
                             Text(
-                              'Get evidence for this offer, then explore comparable employers through their official career sites.',
+                              _t('Get evidence for this offer, then explore comparable employers through their official career sites.'),
                               style: TextStyle(color: Color(0xFFAFC2D8), height: 1.35),
                             ),
                           ],
@@ -331,14 +336,10 @@ class _AssessmentPageState extends State<AssessmentPage> {
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Row(
-                      children: const [
-                        Icon(Icons.shield_outlined, color: Color(0xFF67E8F9)),
-                        SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            'Evidence first. Uncertainty is visible. AI never decides the outcome.',
-                          ),
-                        ),
+                      children: [
+                        const Icon(Icons.shield_outlined, color: Color(0xFF67E8F9)),
+                        const SizedBox(width: 10),
+                        Expanded(child: Text(_t('Evidence first. Uncertainty is visible. AI never decides the outcome.'))),
                       ],
                     ),
                   ),
@@ -381,7 +382,7 @@ class _AssessmentPageState extends State<AssessmentPage> {
                 ],
                 const SizedBox(height: 20),
                 Text(
-                  'OfferGuard is assistive. Independently verify employers and roles before paying or sharing sensitive information.',
+                  _t('OfferGuard is assistive. Independently verify employers and roles before paying or sharing sensitive information.'),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Color(0xFF6F8398), fontSize: 12),
                 ),
@@ -453,17 +454,17 @@ class _AssessmentPageState extends State<AssessmentPage> {
               onChanged: (value) =>
                   setState(() => officialListingVerified = value),
               title: Text(
-                'I independently verified the exact role on the official careers site',
+                _t('I independently verified the exact role on the official careers site'),
               ),
               subtitle: Text(
-                'This is a user-supplied check; OfferGuard does not perform the lookup.',
+                _t('This is a user-supplied check; OfferGuard does not perform the lookup.'),
               ),
             ),
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
               value: explain,
               onChanged: (value) => setState(() => explain = value),
-              title: Text('Explain evidence with Azure OpenAI'),
+              title: Text(_t('Explain evidence with Azure OpenAI')),
             ),
             Row(
               children: [
@@ -537,7 +538,7 @@ class ResultPanel extends StatelessWidget {
               children: [
                 const Expanded(
                   child: Text(
-                    'Assessment',
+                    _t('Assessment'),
                     style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
                   ),
                 ),
@@ -565,15 +566,15 @@ class ResultPanel extends StatelessWidget {
               runSpacing: 8,
               children: [
                 Metric(
-                  label: 'Risk',
+                  label: _t('Risk'),
                   value: (result!['risk'] ?? 'LOW').toString(),
                 ),
                 Metric(
-                  label: 'Signals',
+                  label: _t('Signals'),
                   value: evidence.length.toString(),
                 ),
                 Metric(
-                  label: 'Score',
+                  label: _t('Score'),
                   value: (result!['score'] ?? 0).toString(),
                 ),
               ],
@@ -581,7 +582,7 @@ class ResultPanel extends StatelessWidget {
             const SizedBox(height: 18),
             if (result!['ai_explanation'] is Map<String, dynamic>) ...[
               Text(
-                'Evidence summary',
+                _t('Evidence summary'),
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 8),
@@ -589,20 +590,20 @@ class ResultPanel extends StatelessWidget {
               const SizedBox(height: 14),
             ],
             Text(
-              'Evidence',
+              _t('Evidence'),
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
             if (evidence.isEmpty)
               Text(
-                'No deterministic warning signal fired.',
+                _t('No deterministic warning signal fired.'),
                 style: TextStyle(color: Color(0xFFAFC2D8)),
               ),
             for (final item in evidence) EvidenceTile(item: item),
             if ((result!['why'] as List? ?? const []).isNotEmpty) ...[
               const SizedBox(height: 10),
               Text(
-                'Decision chain',
+                _t('Decision chain'),
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
               for (final item in (result!['why'] as List? ?? const []))
@@ -621,14 +622,14 @@ class ResultPanel extends StatelessWidget {
             ],
             const SizedBox(height: 14),
             Text(
-              'What could not be verified',
+              _t('What could not be verified'),
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
             for (final item in uncertainty)
               Bullet(text: item, icon: Icons.help_outline),
             const SizedBox(height: 12),
             Text(
-              'Safer next steps',
+              _t('Safer next steps'),
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
             for (final item in actions)
@@ -717,7 +718,7 @@ class _FactsSummary extends StatelessWidget {
           ],
           if (emails.isEmpty && domains.isEmpty)
             Text(
-              'No email or link entities were extracted.',
+              _t('No email or link entities were extracted.'),
               style: TextStyle(color: Color(0xFFAFC2D8)),
             ),
         ],
@@ -762,7 +763,7 @@ class SimilarCompanies extends StatelessWidget {
           ),
           const SizedBox(height: 5),
           Text(
-            'Explore similar employers for this role. These are official career sites, not a live vacancy guarantee.',
+            _t('Explore similar employers for this role. These are official career sites, not a live vacancy guarantee.'),
             style: TextStyle(color: Color(0xFF7F95AC), fontSize: 12, height: 1.35),
           ),
           const SizedBox(height: 10),
