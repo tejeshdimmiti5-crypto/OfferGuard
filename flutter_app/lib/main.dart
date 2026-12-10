@@ -100,7 +100,9 @@ class _AssessmentPageState extends State<AssessmentPage> {
         );
         request.fields['language'] = language;
         request.fields['explain'] = explain.toString();
-        request.fields['official_listing_verified'] = officialListingVerified.toString();
+        if (officialListingVerified) {
+          request.fields['official_listing_verified'] = 'true';
+        }
         request.files.add(
           http.MultipartFile.fromBytes('file', fileBytes!, filename: fileName),
         );

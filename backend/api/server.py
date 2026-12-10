@@ -97,7 +97,7 @@ def assess_file(
 ):
     check_rate_limit(client_key(request))
     if language not in {"en", "te", "hi"}:
-        raise HTTPException(400, "language must be 'en' or 'te'.")
+        raise HTTPException(400, "language must be 'en', 'te', or 'hi'.")
     content_type = file.content_type or "application/octet-stream"
     data = file.file.read(MAX_FILE + 1)
     validate_file(data, content_type)
