@@ -7,6 +7,59 @@ import 'package:url_launcher/url_launcher.dart';
 
 const apiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://localhost:8000');
 
+
+String _currentLanguage = 'en';
+
+String _t(String value) {
+  const translations = <String, Map<String, String>>{
+    "Evidence-first job-offer risk assessment": {'te': "ఉద్యోగ ఆఫర్ ప్రమాద అంచనా", 'hi': " नौकरी ऑफ़र जोखिम मूल्यांकन"},
+    "Check. Understand. Compare.": {'te': "పరిశీలించండి. అర్థం చేసుకోండి. పోల్చండి.", 'hi': "जाँचें। समझें। तुलना करें।"},
+    "Get evidence for this offer, then explore comparable employers through their official career sites.": {'te': "ఈ ఆఫర్‌కు సంబంధించిన ఆధారాలను చూడండి. తర్వాత అధికారిక కెరీర్ సైట్లలో ఇలాంటి సంస్థలను పరిశీలించండి.", 'hi': "इस ऑफ़र के प्रमाण देखें और फिर आधिकारिक करियर साइटों पर समान नियोक्ताओं को देखें।"},
+    "Evidence first. Uncertainty is visible. AI never decides the outcome.": {'te': "ముందుగా ఆధారాలు. అనిశ్చితి స్పష్టంగా చూపబడుతుంది. AI తుది నిర్ణయం తీసుకోదు.", 'hi': "पहले प्रमाण। अनिश्चितता स्पष्ट दिखाई जाती है। AI अंतिम निर्णय नहीं लेता।"},
+    "Assess a recruitment message": {'te': "రిక్రూట్‌మెంట్ సందేశాన్ని పరిశీలించండి", 'hi': "भर्ती संदेश का मूल्यांकन करें"},
+    "Paste text or attach a PDF, PNG, or JPEG offer.": {'te': "టెక్స్ట్‌ను పేస్ట్ చేయండి లేదా PDF, PNG, JPEG ఆఫర్‌ను జతచేయండి.", 'hi': "टेक्स्ट पेस्ट करें या PDF, PNG, JPEG ऑफ़र जोड़ें।"},
+    "Paste the recruiter message, email, or offer text...": {'te': "రిక్రూటర్ సందేశం, ఇమెయిల్ లేదా ఆఫర్ టెక్స్ట్‌ను ఇక్కడ పేస్ట్ చేయండి...", 'hi': "भर्ती संदेश, ईमेल या ऑफ़र टेक्स्ट यहाँ पेस्ट करें..."},
+    "Choose file": {'te': "ఫైల్ ఎంచుకోండి", 'hi': "फ़ाइल चुनें"},
+    "10 MB max": {'te': "గరిష్ఠం 10 MB", 'hi': "अधिकतम 10 MB"},
+    "I independently verified the exact role on the official careers site": {'te': "అధికారిక కెరీర్ సైట్‌లో ఈ ఉద్యోగాన్ని నేను స్వయంగా ధృవీకరించాను", 'hi': "मैंने आधिकारिक करियर साइट पर इस पद की स्वयं पुष्टि की है"},
+    "This is a user-supplied check; OfferGuard does not perform the lookup.": {'te': "ఇది వినియోగదారు అందించిన ధృవీకరణ మాత్రమే; OfferGuard స్వయంగా వెతకదు.", 'hi': "यह उपयोगकर्ता द्वारा दी गई पुष्टि है; OfferGuard स्वयं खोज नहीं करता।"},
+    "Explain evidence with Azure OpenAI": {'te': "Azure OpenAIతో ఆధారాలను వివరించండి", 'hi': "Azure OpenAI से प्रमाण समझाएँ"},
+    "Analysing...": {'te': "విశ్లేషిస్తోంది...", 'hi': "विश्लेषण हो रहा है..."},
+    "Assess safely": {'te': "సురక్షితంగా పరిశీలించండి", 'hi': "सुरक्षित रूप से जाँचें"},
+    "Reset": {'te': "రీసెట్ చేయండి", 'hi': "रीसेट करें"},
+    "OfferGuard is assistive. Independently verify employers and roles before paying or sharing sensitive information.": {'te': "OfferGuard సహాయక సాధనం మాత్రమే. డబ్బు చెల్లించే ముందు లేదా వ్యక్తిగత సమాచారాన్ని పంచుకునే ముందు సంస్థను, ఉద్యోగాన్ని స్వయంగా ధృవీకరించండి.", 'hi': "OfferGuard केवल सहायता करता है। भुगतान करने या निजी जानकारी साझा करने से पहले नियोक्ता और पद की स्वतंत्र रूप से पुष्टि करें।"},
+    "Your evidence chain will appear here": {'te': "మీ ఆధారాల వివరాలు ఇక్కడ కనిపిస్తాయి", 'hi': "आपके प्रमाण यहाँ दिखाई देंगे"},
+    "Assessment": {'te': "అంచనా", 'hi': "मूल्यांकन"},
+    "Risk": {'te': "ప్రమాదం", 'hi': "जोखिम"},
+    "Signals": {'te': "సంకేతాలు", 'hi': "संकेत"},
+    "Score": {'te': "స్కోర్", 'hi': "स्कोर"},
+    "Evidence summary": {'te': "ఆధారాల సారాంశం", 'hi': "प्रमाण सारांश"},
+    "Evidence": {'te': "ఆధారాలు", 'hi': "प्रमाण"},
+    "No deterministic warning signal fired.": {'te': "నిర్దిష్ట హెచ్చరిక సంకేతాలు ఏవీ గుర్తించబడలేదు.", 'hi': "कोई निश्चित चेतावनी संकेत नहीं मिला।"},
+    "Decision chain": {'te': "నిర్ణయానికి కారణాలు", 'hi': "निर्णय का आधार"},
+    "Extracted facts": {'te': "సేకరించిన వివరాలు", 'hi': "निकाले गए तथ्य"},
+    "Comparable employers": {'te': "ఇలాంటి సంస్థలు", 'hi': "समान नियोक्ता"},
+    "Explore similar employers for this role. These are official career sites, not a live vacancy guarantee.": {'te': "ఈ ఉద్యోగానికి సంబంధించిన ఇలాంటి సంస్థలను చూడండి. ఇవి అధికారిక కెరీర్ సైట్లు మాత్రమే; ప్రస్తుతం ఖాళీలు ఉన్నాయని హామీ కాదు.", 'hi': "इस पद के लिए समान नियोक्ताओं को देखें। ये आधिकारिक करियर साइटें हैं, वर्तमान रिक्तियों की गारंटी नहीं।"},
+    "Careers": {'te': "కెరీర్స్", 'hi': "करियर"},
+    "Emails": {'te': "ఇమెయిల్స్", 'hi': "ईमेल"},
+    "Link domains": {'te': "లింక్ డొమైన్లు", 'hi': "लिंक डोमेन"},
+    "No email or link entities were extracted.": {'te': "ఇమెయిల్ లేదా లింక్ వివరాలు ఏవీ లభించలేదు.", 'hi': "कोई ईमेल या लिंक जानकारी नहीं मिली।"},
+    "What could not be verified": {'te': "ధృవీకరించలేని అంశాలు", 'hi': "जिनकी पुष्टि नहीं हो सकी"},
+    "Safer next steps": {'te': "తదుపరి సురక్షిత చర్యలు", 'hi': "अगले सुरक्षित कदम"},
+    "Choose a file up to 10 MB.": {'te': "10 MB లోపు ఫైల్‌ను ఎంచుకోండి.", 'hi': "10 MB तक की फ़ाइल चुनें।"},
+    "Paste a message or choose a PDF/PNG/JPEG file.": {'te': "సందేశాన్ని పేస్ట్ చేయండి లేదా PDF/PNG/JPEG ఫైల్‌ను ఎంచుకోండి.", 'hi': "संदेश पेस्ट करें या PDF/PNG/JPEG फ़ाइल चुनें।"},
+    "Request failed": {'te': "అభ్యర్థన విఫలమైంది", 'hi': "अनुरोध विफल हुआ"},
+    "Employer": {'te': "సంస్థ", 'hi': "नियोक्ता"},
+    "Comparable employer": {'te': "ఇలాంటి సంస్థ", 'hi': "समान नियोक्ता"},
+    "LOW": {'te': "తక్కువ", 'hi': "कम"},
+    "HIGH": {'te': "ఎక్కువ", 'hi': "अधिक"},
+    "UNCONFIRMED": {'te': "ధృవీకరించబడలేదు", 'hi': "पुष्टि नहीं हुई"},
+    "VERIFIED": {'te': "ధృవీకరించబడింది", 'hi': "सत्यापित"},
+    "RISK DETECTED": {'te': "ప్రమాదం గుర్తించబడింది", 'hi': "जोखिम मिला"},
+  };
+  return translations[value]?[_currentLanguage] ?? value;
+}
+
 void main() => runApp(const OfferGuardApp());
 
 class OfferGuardApp extends StatelessWidget {
@@ -16,6 +69,19 @@ class OfferGuardApp extends StatelessWidget {
     title: 'OfferGuard',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
+      cardTheme: CardThemeData(
+        color: const Color(0xFF0D1B2B),
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: const BorderSide(color: Color(0x2238BDF8)),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        hintStyle: const TextStyle(color: Color(0xFF6F8398)),
+        contentPadding: const EdgeInsets.all(16),
+      ),
       brightness: Brightness.dark,
       useMaterial3: true,
       scaffoldBackgroundColor: const Color(0xFF07111F),
@@ -154,7 +220,7 @@ class _AssessmentPageState extends State<AssessmentPage> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1200),
             child: ListView(
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
               children: [
                 Row(
                   children: [
@@ -177,10 +243,10 @@ class _AssessmentPageState extends State<AssessmentPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            'OfferGuard',
+                          Text(_t('OfferGuard'),
                             style: TextStyle(
-                              fontSize: 28,
+                              fontSize: 30,
+                              letterSpacing: -0.8,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
@@ -202,24 +268,29 @@ class _AssessmentPageState extends State<AssessmentPage> {
                         ),
                         DropdownMenuItem(
                           value: 'te',
-                          child: Text('తెలుగు'),
+                          child: Text(_t('తెలుగు')),
                         ),
                         DropdownMenuItem(
                           value: 'hi',
-                          child: Text('हिन्दी'),
+                          child: Text(_t('हिन्दी')),
                         ),
                       ],
                       onChanged: (value) {
-                        if (value != null) setState(() => language = value);
+                        if (value != null) {
+                          setState(() {
+                            language = value;
+                            _currentLanguage = value;
+                          });
+                        }
                       },
                     ),
                   ],
                 ),
                 const SizedBox(height: 20),
                 Container(
-                  padding: const EdgeInsets.all(18),
+                  padding: const EdgeInsets.all(22),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(24),
                     gradient: const LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -304,7 +375,7 @@ class _AssessmentPageState extends State<AssessmentPage> {
                   ),
                 ],
                 const SizedBox(height: 20),
-                const Text(
+                Text(
                   'OfferGuard is assistive. Independently verify employers and roles before paying or sharing sensitive information.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Color(0xFF6F8398), fontSize: 12),
@@ -324,13 +395,12 @@ class _AssessmentPageState extends State<AssessmentPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Assess a recruitment message',
               style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Paste text or attach a PDF, PNG, or JPEG offer.',
+            Text(_t('Paste text or attach a PDF, PNG, or JPEG offer.'),
               style: TextStyle(color: Color(0xFFAFC2D8)),
             ),
             const SizedBox(height: 14),
@@ -339,7 +409,7 @@ class _AssessmentPageState extends State<AssessmentPage> {
               minLines: 9,
               maxLines: 14,
               decoration: const InputDecoration(
-                hintText: 'Paste the recruiter message, email, or offer text...',
+                hintText: _t('Paste the recruiter message, email, or offer text...'),
                 filled: true,
                 fillColor: Color(0xFF081522),
                 border: OutlineInputBorder(
@@ -357,8 +427,7 @@ class _AssessmentPageState extends State<AssessmentPage> {
                   label: Text(fileName ?? 'Choose file'),
                 ),
                 const SizedBox(width: 8),
-                const Text(
-                  '10 MB max',
+                Text(_t('10 MB max'),
                   style: TextStyle(color: Color(0xFF6F8398)),
                 ),
               ],
@@ -368,10 +437,10 @@ class _AssessmentPageState extends State<AssessmentPage> {
               value: officialListingVerified,
               onChanged: (value) =>
                   setState(() => officialListingVerified = value),
-              title: const Text(
+              title: Text(
                 'I independently verified the exact role on the official careers site',
               ),
-              subtitle: const Text(
+              subtitle: Text(
                 'This is a user-supplied check; OfferGuard does not perform the lookup.',
               ),
             ),
@@ -379,7 +448,7 @@ class _AssessmentPageState extends State<AssessmentPage> {
               contentPadding: EdgeInsets.zero,
               value: explain,
               onChanged: (value) => setState(() => explain = value),
-              title: const Text('Explain evidence with Azure OpenAI'),
+              title: Text('Explain evidence with Azure OpenAI'),
             ),
             Row(
               children: [
@@ -393,13 +462,13 @@ class _AssessmentPageState extends State<AssessmentPage> {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.search_rounded),
-                    label: Text(loading ? 'Analysing...' : 'Assess safely'),
+                    label: Text(_t(loading ? 'Analysing...' : 'Assess safely')),
                   ),
                 ),
                 const SizedBox(width: 8),
                 TextButton(
                   onPressed: loading ? null : reset,
-                  child: const Text('Reset'),
+                  child: Text(_t('Reset')),
                 ),
               ],
             ),
@@ -496,7 +565,7 @@ class ResultPanel extends StatelessWidget {
             ),
             const SizedBox(height: 18),
             if (result!['ai_explanation'] is Map<String, dynamic>) ...[
-              const Text(
+              Text(
                 'Evidence summary',
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
@@ -504,20 +573,20 @@ class ResultPanel extends StatelessWidget {
               _AiSummary(summary: result!['ai_explanation']),
               const SizedBox(height: 14),
             ],
-            const Text(
+            Text(
               'Evidence',
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
             if (evidence.isEmpty)
-              const Text(
+              Text(
                 'No deterministic warning signal fired.',
                 style: TextStyle(color: Color(0xFFAFC2D8)),
               ),
             for (final item in evidence) EvidenceTile(item: item),
             if ((result!['why'] as List? ?? const []).isNotEmpty) ...[
               const SizedBox(height: 10),
-              const Text(
+              Text(
                 'Decision chain',
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
@@ -526,8 +595,7 @@ class ResultPanel extends StatelessWidget {
             ],
             if (result!['facts'] is Map<String, dynamic>) ...[
               const SizedBox(height: 12),
-              const Text(
-                'Extracted facts',
+              Text(_t('Extracted facts'),
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
               _FactsSummary(facts: result!['facts'] as Map<String, dynamic>),
@@ -537,14 +605,14 @@ class ResultPanel extends StatelessWidget {
               SimilarCompanies(items: (result!['similar_companies'] as List).cast<Map<String, dynamic>>()),
             ],
             const SizedBox(height: 14),
-            const Text(
+            Text(
               'What could not be verified',
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
             for (final item in uncertainty)
               Bullet(text: item, icon: Icons.help_outline),
             const SizedBox(height: 12),
-            const Text(
+            Text(
               'Safer next steps',
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
@@ -622,18 +690,18 @@ class _FactsSummary extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (emails.isNotEmpty) ...[
-            const Text('Emails', style: TextStyle(color: Color(0xFF7F95AC), fontSize: 11)),
+            Text(_t('Emails'), style: TextStyle(color: Color(0xFF7F95AC), fontSize: 11)),
             const SizedBox(height: 4),
             Text(emails.join(', '), style: const TextStyle(color: Color(0xFFD5E1ED))),
           ],
           if (domains.isNotEmpty) ...[
             if (emails.isNotEmpty) const SizedBox(height: 8),
-            const Text('Link domains', style: TextStyle(color: Color(0xFF7F95AC), fontSize: 11)),
+            Text('Link domains', style: TextStyle(color: Color(0xFF7F95AC), fontSize: 11)),
             const SizedBox(height: 4),
             Text(domains.join(', '), style: const TextStyle(color: Color(0xFFD5E1ED))),
           ],
           if (emails.isEmpty && domains.isEmpty)
-            const Text(
+            Text(
               'No email or link entities were extracted.',
               style: TextStyle(color: Color(0xFFAFC2D8)),
             ),
@@ -671,15 +739,14 @@ class SimilarCompanies extends StatelessWidget {
               Icon(Icons.work_outline, color: Color(0xFF67E8F9), size: 19),
               SizedBox(width: 8),
               Expanded(
-                child: Text(
-                  'Comparable employers',
+                child: Text(_t('Comparable employers'),
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 5),
-          const Text(
+          Text(
             'Explore similar employers for this role. These are official career sites, not a live vacancy guarantee.',
             style: TextStyle(color: Color(0xFF7F95AC), fontSize: 12, height: 1.35),
           ),
@@ -727,7 +794,7 @@ class SimilarCompanies extends StatelessWidget {
                   TextButton.icon(
                     onPressed: () => openCareers((item['careers_url'] ?? '').toString()),
                     icon: const Icon(Icons.open_in_new, size: 16),
-                    label: const Text('Careers'),
+                    label: Text(_t('Careers')),
                   ),
                 ],
               ),
@@ -793,8 +860,7 @@ class EvidenceTile extends StatelessWidget {
         children: [
           Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 7),
-          Text(
-            '“' + quote + '”',
+          Text(_t('“') + quote + '”',
             style: const TextStyle(
               color: Color(0xFFB9C8D9),
               height: 1.4,
