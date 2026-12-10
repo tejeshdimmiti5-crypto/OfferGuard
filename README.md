@@ -121,7 +121,7 @@ For documents, OfferGuard can use **Azure AI Document Intelligence** to extract 
 Azure OpenAI can optionally produce:
 - an evidence summary
 - concise actions
-- English or Telugu explanation
+- English, Telugu, or Hindi explanation
 
 The explanation layer receives the existing assessment and **does not receive authority to change it**.
 
@@ -596,7 +596,7 @@ Current scope is intentionally focused on a reliable MVP:
 - ✅ PDF / PNG / JPEG extraction path
 - ✅ Azure AI Document Intelligence integration
 - ✅ optional Azure OpenAI explanation
-- ✅ English / Telugu explanation support
+- ✅ English / Telugu / Hindi explanation support
 - ✅ security and input hardening
 - ✅ synthetic evaluation harness
 - ✅ Flutter client
