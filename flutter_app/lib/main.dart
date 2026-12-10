@@ -424,7 +424,7 @@ class _AssessmentPageState extends State<AssessmentPage> {
                 OutlinedButton.icon(
                   onPressed: loading ? null : chooseFile,
                   icon: const Icon(Icons.attach_file),
-                  label: Text(fileName ?? 'Choose file'),
+                  label: Text(fileName ?? _t('Choose file')),
                 ),
                 const SizedBox(width: 8),
                 Text(_t('10 MB max'),
@@ -535,7 +535,7 @@ class ResultPanel extends StatelessWidget {
                     border: Border.all(color: accent.withAlpha(120)),
                   ),
                   child: Text(
-                    outcome.replaceAll('_', ' '),
+                    _t(outcome.replaceAll('_', ' ')),
                     style: TextStyle(
                       color: accent,
                       fontWeight: FontWeight.w800,
