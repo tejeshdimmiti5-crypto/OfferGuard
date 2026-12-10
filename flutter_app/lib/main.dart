@@ -497,13 +497,13 @@ class ResultPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (result == null) {
-      return const Card(
+      return Card(
         child: SizedBox(
           height: 280,
           child: Center(
             child: Text(
               _t('Your evidence chain will appear here'),
-              style: TextStyle(color: Color(0xFF7F95AC)),
+              style: const TextStyle(color: Color(0xFF7F95AC)),
             ),
           ),
         ),
