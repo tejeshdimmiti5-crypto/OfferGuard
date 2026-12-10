@@ -74,13 +74,18 @@ class OfferGuardApp extends StatelessWidget {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: Color(0x2238BDF8)),
+          borderRadius: BorderRadius.circular(22),
+          side: const BorderSide(color: Color(0x2638BDF8)),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
-        hintStyle: const TextStyle(color: Color(0xFF6F8398)),
-        contentPadding: const EdgeInsets.all(16),
+        hintStyle: const TextStyle(color: Color(0xFF8297AD)),
+        contentPadding: const EdgeInsets.all(18),
+        filled: true,
+        fillColor: const Color(0xFF081522),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: Color(0x2238BDF8))),
+        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: Color(0xFF38BDF8), width: 1.4)),
       ),
       brightness: Brightness.dark,
       useMaterial3: true,
@@ -218,17 +223,17 @@ class _AssessmentPageState extends State<AssessmentPage> {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1200),
+            constraints: const BoxConstraints(maxWidth: 1320),
             child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
               children: [
                 Row(
                   children: [
                     Container(
-                      width: 50,
-                      height: 50,
+                      width: 54,
+                      height: 54,
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(18),
                         gradient: const LinearGradient(
                           colors: [Color(0xFF38BDF8), Color(0xFF8B5CF6)],
                         ),
@@ -239,13 +244,13 @@ class _AssessmentPageState extends State<AssessmentPage> {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(_t('OfferGuard'),
+                          Text('OfferGuard',
                             style: TextStyle(
-                              fontSize: 30,
+                              fontSize: 32,
                               letterSpacing: -0.8,
                               fontWeight: FontWeight.w800,
                             ),
@@ -268,11 +273,11 @@ class _AssessmentPageState extends State<AssessmentPage> {
                         ),
                         DropdownMenuItem(
                           value: 'te',
-                          child: Text(_t('తెలుగు')),
+                          child: Text('తెలుగు'),
                         ),
                         DropdownMenuItem(
                           value: 'hi',
-                          child: Text(_t('हिन्दी')),
+                          child: Text('हिन्दी'),
                         ),
                       ],
                       onChanged: (value) {
@@ -288,9 +293,9 @@ class _AssessmentPageState extends State<AssessmentPage> {
                 ),
                 const SizedBox(height: 20),
                 Container(
-                  padding: const EdgeInsets.all(22),
+                  padding: const EdgeInsets.all(26),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: BorderRadius.circular(26),
                     gradient: const LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -391,13 +396,19 @@ class _AssessmentPageState extends State<AssessmentPage> {
   Widget buildInput() {
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(18),
+        padding: const EdgeInsets.all(22),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Assess a recruitment message',
-              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+            Row(
+              children: [
+                const Icon(Icons.mark_email_read_outlined, color: Color(0xFF67E8F9)),
+                const SizedBox(width: 9),
+                Expanded(child: Text(
+              _t('Assess a recruitment message'),
+              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+            )),
+              ],
             ),
             const SizedBox(height: 8),
             Text(_t('Paste text or attach a PDF, PNG, or JPEG offer.'),
@@ -406,9 +417,9 @@ class _AssessmentPageState extends State<AssessmentPage> {
             const SizedBox(height: 14),
             TextField(
               controller: textController,
-              minLines: 9,
-              maxLines: 14,
-              decoration: const InputDecoration(
+              minLines: 7,
+              maxLines: 12,
+              decoration: InputDecoration(
                 hintText: _t('Paste the recruiter message, email, or offer text...'),
                 filled: true,
                 fillColor: Color(0xFF081522),
@@ -419,7 +430,10 @@ class _AssessmentPageState extends State<AssessmentPage> {
               ),
             ),
             const SizedBox(height: 10),
-            Row(
+            Wrap(
+              spacing: 10,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 OutlinedButton.icon(
                   onPressed: loading ? null : chooseFile,
@@ -432,6 +446,7 @@ class _AssessmentPageState extends State<AssessmentPage> {
                 ),
               ],
             ),
+            const Divider(height: 24, color: Color(0x2238BDF8)),
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
               value: officialListingVerified,
@@ -488,7 +503,7 @@ class ResultPanel extends StatelessWidget {
     if (result == null) {
       return const Card(
         child: SizedBox(
-          height: 450,
+          height: 280,
           child: Center(
             child: Text(
               'Your evidence chain will appear here',
@@ -734,10 +749,10 @@ class SimilarCompanies extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
-              Icon(Icons.work_outline, color: Color(0xFF67E8F9), size: 19),
-              SizedBox(width: 8),
+              const Icon(Icons.work_outline, color: Color(0xFF67E8F9), size: 19),
+              const SizedBox(width: 8),
               Expanded(
                 child: Text(_t('Comparable employers'),
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
