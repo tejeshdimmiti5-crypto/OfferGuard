@@ -78,17 +78,24 @@ ROLE_TERMS = (
 
 
 def _role_terms(text: str) -> set[str]:
+    """Match complete role terms; avoid finding 'ai' inside words like 'email'."""
     lowered = text.lower()
-    return {term for term in ROLE_TERMS if term in lowered}
+    return {
+        term for term in ROLE_TERMS
+        if re.search(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", lowered)
+    }
 
 
 def recommend_companies(text: str, limit: int = 5) -> list[dict]:
-    """Return comparable employers for the detected role.
+    """Return relevant comparable employers, not a generic company directory.
 
     This is a deterministic reference list, not a live job feed. The returned
     careers_url always points to an employer's official careers site.
     """
     terms = _role_terms(text)
+    if not terms or limit <= 0:
+        return []
+
     lowered = text.lower()
     scored = []
 
@@ -96,7 +103,8 @@ def recommend_companies(text: str, limit: int = 5) -> list[dict]:
         if company["domain"] in lowered:
             continue
         overlap = len(terms & company["roles"])
-        scored.append((overlap, company["name"], company))
+        if overlap:
+            scored.append((overlap, company["name"], company))
 
     scored.sort(key=lambda item: (-item[0], item[1]))
     selected = []
