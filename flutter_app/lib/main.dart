@@ -28,12 +28,12 @@ String _t(String value) {
     "Assess safely": {'te': "సురక్షితంగా పరిశీలించండి", 'hi': "सुरक्षित रूप से जाँचें"},
     "Reset": {'te': "రీసెట్ చేయండి", 'hi': "रीसेट करें"},
     "OfferGuard is assistive. Independently verify employers and roles before paying or sharing sensitive information.": {'te': "OfferGuard సహాయక సాధనం మాత్రమే. డబ్బు చెల్లించే ముందు లేదా వ్యక్తిగత సమాచారాన్ని పంచుకునే ముందు సంస్థను, ఉద్యోగాన్ని స్వయంగా ధృవీకరించండి.", 'hi': "OfferGuard केवल सहायता करता है। भुगतान करने या निजी जानकारी साझा करने से पहले नियोक्ता और पद की स्वतंत्र रूप से पुष्टि करें।"},
-    "Your evidence chain will appear here": {'te': "మీ ఆధారాల వివరాలు ఇక్కడ కనిపిస్తాయి", 'hi': "आपके प्रमाण यहाँ दिखाई देंगे"},
     "Assessment": {'te': "అంచనా", 'hi': "मूल्यांकन"},
     "Risk": {'te': "ప్రమాదం", 'hi': "जोखिम"},
     "Signals": {'te': "సంకేతాలు", 'hi': "संकेत"},
     "Score": {'te': "స్కోర్", 'hi': "स्कोर"},
     "Evidence summary": {'te': "ఆధారాల సారాంశం", 'hi': "प्रमाण सारांश"},
+    "Your evidence chain will appear here": {'te': "మీ ఆధారాల వివరాలు ఇక్కడ కనిపిస్తాయి", 'hi': "आपके प्रमाण यहाँ दिखाई देंगे"},
     "Evidence": {'te': "ఆధారాలు", 'hi': "प्रमाण"},
     "No deterministic warning signal fired.": {'te': "నిర్దిష్ట హెచ్చరిక సంకేతాలు ఏవీ గుర్తించబడలేదు.", 'hi': "कोई निश्चित चेतावनी संकेत नहीं मिला।"},
     "Decision chain": {'te': "నిర్ణయానికి కారణాలు", 'hi': "निर्णय का आधार"},
@@ -51,11 +51,11 @@ String _t(String value) {
     "Request failed": {'te': "అభ్యర్థన విఫలమైంది", 'hi': "अनुरोध विफल हुआ"},
     "Employer": {'te': "సంస్థ", 'hi': "नियोक्ता"},
     "Comparable employer": {'te': "ఇలాంటి సంస్థ", 'hi': "समान नियोक्ता"},
-    "LOW": {'te': "తక్కువ", 'hi': "कम"},
-    "HIGH": {'te': "ఎక్కువ", 'hi': "अधिक"},
     "UNCONFIRMED": {'te': "ధృవీకరించబడలేదు", 'hi': "पुष्टि नहीं हुई"},
     "VERIFIED": {'te': "ధృవీకరించబడింది", 'hi': "सत्यापित"},
     "RISK DETECTED": {'te': "ప్రమాదం గుర్తించబడింది", 'hi': "जोखिम मिला"},
+    "HIGH": {'te': "ఎక్కువ", 'hi': "अधिक"},
+    "LOW": {'te': "తక్కువ", 'hi': "कम"},
   };
   return translations[value]?[_currentLanguage] ?? value;
 }
@@ -497,13 +497,13 @@ class ResultPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (result == null) {
-      return const Card(
+      return Card(
         child: SizedBox(
           height: 280,
           child: Center(
             child: Text(
-              'Your evidence chain will appear here',
-              style: TextStyle(color: Color(0xFF7F95AC)),
+              _t('Your evidence chain will appear here'),
+              style: const TextStyle(color: Color(0xFF7F95AC)),
             ),
           ),
         ),
@@ -562,7 +562,7 @@ class ResultPanel extends StatelessWidget {
               children: [
                 Metric(
                   label: _t('Risk'),
-                  value: (result!['risk'] ?? 'LOW').toString(),
+                  value: _t((result!['risk'] ?? 'LOW').toString()),
                 ),
                 Metric(
                   label: _t('Signals'),
@@ -707,7 +707,7 @@ class _FactsSummary extends StatelessWidget {
           ],
           if (domains.isNotEmpty) ...[
             if (emails.isNotEmpty) const SizedBox(height: 8),
-            Text('Link domains', style: TextStyle(color: Color(0xFF7F95AC), fontSize: 11)),
+            Text(_t('Link domains'), style: TextStyle(color: Color(0xFF7F95AC), fontSize: 11)),
             const SizedBox(height: 4),
             Text(domains.join(', '), style: const TextStyle(color: Color(0xFFD5E1ED))),
           ],
